@@ -18,13 +18,13 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{overflow-x:clip}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.55;-webkit-font-smoothing:antialiased}
+body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E");color:var(--ink);font-family:var(--body);line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 .wrap{width:min(1200px,92vw);margin:0 auto}
 h1,h2,h3{font-family:var(--disp);letter-spacing:-.015em}
 
 /* film greni + imleç ışığı */
-.grain{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.grain{display:none;position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 @keyframes grain{0%{background-position:0 0}20%{background-position:-37px 21px}40%{background-position:44px -53px}60%{background-position:-18px 66px}80%{background-position:71px 9px}}
 .glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(47,107,255,.16),transparent 65%);left:0;top:0;transform:translate3d(calc(50vw - 260px),calc(40vh - 260px),0);will-change:transform;transition:opacity .4s}
 .progress{position:fixed;top:0;left:0;height:3px;z-index:70;background:linear-gradient(90deg,var(--blue),var(--red));width:100%;transform:scaleX(0);transform-origin:0 50%;will-change:transform}
@@ -53,13 +53,13 @@ nav ul a:hover{color:var(--ink)}
 /* ---------- 1. KAHRAMAN: derinlik katmanları ---------- */
 .hero{position:relative;height:100vh;min-height:680px;overflow:hidden;display:grid;place-items:center}
 .layer{position:absolute;inset:0;will-change:transform;pointer-events:none}
-.l-sky{background:radial-gradient(900px 600px at 70% 30%,rgba(47,107,255,.28),transparent 70%),radial-gradient(700px 500px at 20% 80%,rgba(255,42,61,.18),transparent 70%)}
+.l-sky{will-change:auto;background:radial-gradient(900px 600px at 70% 30%,rgba(47,107,255,.28),transparent 70%),radial-gradient(700px 500px at 20% 80%,rgba(255,42,61,.18),transparent 70%)}
 .l-grid{inset:-10%;background-image:linear-gradient(rgba(47,107,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(47,107,255,.09) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at center,#000 20%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at center,#000 20%,transparent 70%)}
 .l-word{display:grid;place-items:center;font:900 min(34vw,520px)/1 var(--disp);color:transparent;-webkit-text-stroke:1.5px rgba(238,240,255,.07);letter-spacing:-.04em;user-select:none}
-.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:float 14s ease-in-out infinite alternate;will-change:transform}
-.blob.b1{width:420px;height:420px;background:#2f6bff;left:58%;top:8%}
-.blob.b2{width:340px;height:340px;background:#ff2a3d;left:12%;top:58%;animation-duration:18s}
-.blob.b3{width:220px;height:220px;background:#7a3cff;left:78%;top:62%;animation-duration:11s}
+.blob{position:absolute;border-radius:50%;margin:-150px 0 0 -150px;opacity:.55;animation:float 14s ease-in-out infinite alternate;will-change:transform}
+.blob.b1{width:720px;height:720px;background:radial-gradient(closest-side,rgba(47,107,255,1),rgba(47,107,255,0.85) 42%,rgba(47,107,255,0.5) 58%,rgba(47,107,255,0.15) 75%,rgba(47,107,255,0));left:58%;top:8%}
+.blob.b2{width:640px;height:640px;background:radial-gradient(closest-side,rgba(255,42,61,1),rgba(255,42,61,0.85) 34%,rgba(255,42,61,0.5) 53%,rgba(255,42,61,0.15) 72%,rgba(255,42,61,0));left:12%;top:58%;animation-duration:18s}
+.blob.b3{width:520px;height:520px;background:radial-gradient(closest-side,rgba(122,60,255,0.81),rgba(122,60,255,0.7) 19%,rgba(122,60,255,0.42) 42%,rgba(122,60,255,0.13) 65%,rgba(122,60,255,0));left:78%;top:62%;animation-duration:11s}
 @keyframes float{to{transform:translate(-60px,50px) scale(1.15)}}
 .chips .chip{position:absolute;padding:10px 14px;border-radius:14px;background:rgba(12,18,48,.9);border:1px solid var(--line);will-change:transform;font-size:13px;white-space:nowrap;box-shadow:0 20px 40px -20px #000;animation:bob 6s ease-in-out infinite}
 .chip b{font-family:var(--disp);font-size:16px;margin-right:6px}
@@ -359,8 +359,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.fact{opacity:1;transform:none}.hero h1 .ch,.hero p,.hero .cta{opacity:1;transform:none}}
 
 /* erken erişim penceresi */
-.ee{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:rgba(3,5,14,.72);opacity:0;pointer-events:none;transition:opacity .35s}
-.ee.on{opacity:1;pointer-events:auto;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.ee{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:rgba(3,5,14,.9);opacity:0;pointer-events:none;transition:opacity .35s}
+.ee.on{opacity:1;pointer-events:auto}
 .ee-acik .hero *,.ee-acik section *{animation-play-state:paused!important}
 .ee-box{position:relative;width:min(460px,100%);max-height:calc(100dvh - 40px);overflow:auto;border-radius:28px;padding:34px 30px 28px;background:linear-gradient(165deg,#111a45,#080d26 70%);border:1px solid #26326a;box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.04) inset;transform:translateY(24px) scale(.96);transition:transform .45s cubic-bezier(.2,.9,.2,1)}
 .ee.on .ee-box{transform:none}
@@ -405,7 +405,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <!-- 1. KAHRAMAN -->
 <header class="hero" id="hero">
-  <div class="layer l-sky" data-d="0.02"></div>
+  <div class="layer l-sky"></div>
   <div class="layer l-grid" data-d="0.05"></div>
   <div class="layer" data-d="0.08"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
   <div class="layer l-word" data-d="0.12">KNC</div>
