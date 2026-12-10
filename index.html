@@ -739,12 +739,12 @@ if(!reduce)requestAnimationFrame(frame);else{$$(".rv,.fact").forEach(e=>e.classL
  const ee=document.getElementById("ee"),f=document.getElementById("ee-f"),msg=document.getElementById("ee-msg"),btn=f.querySelector("button.go");
  let last=null;
  const open=()=>{last=document.activeElement;ee.classList.add("on");ee.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";setTimeout(()=>{if(!ee.classList.contains("sent"))document.getElementById("ee-ad").focus({preventScroll:true})},350)};
- const close=()=>{ee.classList.remove("on");ee.setAttribute("aria-hidden","true");document.body.style.overflow="";try{localStorage.setItem("kanca_ee_goruldu","1")}catch(e){};if(last&&last.focus)last.focus({preventScroll:true})};
+ const close=()=>{ee.classList.remove("on");ee.setAttribute("aria-hidden","true");document.body.style.overflow="";try{sessionStorage.setItem("kanca_ee_goruldu","1")}catch(e){};if(last&&last.focus)last.focus({preventScroll:true})};
  window.kancaErisim=open;
  document.querySelectorAll('a[href="#erisim"],.final a.btn').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();open()}));
  ee.addEventListener("click",e=>{if(e.target===ee||e.target.closest("[data-ee-close]"))close()});
  addEventListener("keydown",e=>{if(e.key==="Escape"&&ee.classList.contains("on"))close()});
- let seen=false;try{seen=localStorage.getItem("kanca_ee_goruldu")==="1"||localStorage.getItem("kanca_ee_kayit")==="1"}catch(e){}
+ let seen=false;try{seen=sessionStorage.getItem("kanca_ee_goruldu")==="1"||localStorage.getItem("kanca_ee_kayit")==="1"}catch(e){}
  if(!seen)setTimeout(open,1400);
  const telOk=v=>{const d=v.replace(/\D/g,"");return d.length>=10&&d.length<=13};
  f.addEventListener("submit",async e=>{
