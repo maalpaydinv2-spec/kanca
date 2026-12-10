@@ -273,6 +273,9 @@ nav ul a:hover{color:var(--ink)}
 .ring.r2{inset:16%;animation-duration:28s;animation-direction:reverse;border-style:solid;border-color:rgba(47,107,255,.25)}
 .ring.r3{inset:32%;animation-duration:18s;border-color:rgba(255,42,61,.3)}
 @keyframes spin{to{transform:rotate(360deg)}}
+.lite .blob,.lite .chips .chip,.lite .ring,.lite .ring .k,.lite .rays,.lite .eyebrow i,.lite .scrollhint i::after,.lite .L5 i,.lite .pwave i,.lite .v-gen div::before,.lite .fg .balls i,.lite .v-plug .pl,.lite .v-plug .cord{animation:none!important}
+.lite .glow,.lite .l-grid{display:none}
+.lite .layer,.lite .chips .chip,.lite .blob{will-change:auto}
 .pz *,.pz *::before,.pz *::after{animation-play-state:paused!important}
 .ring .k{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);padding:8px 12px;border-radius:12px;background:#0c1333;border:1px solid var(--line);font-size:13px;font-weight:600;white-space:nowrap}
 .ring .k.b{top:100%}
@@ -554,6 +557,24 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t;
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+/* hafif mod: zayıf/ekran kartısız cihazda ağır efektler kapanır */
+let lite=false;
+(()=>{
+  const on=()=>{if(lite)return;lite=true;document.documentElement.classList.add("lite");};
+  const q=new URLSearchParams(location.search).get("hafif");
+  if(q==="1"||reduce){on();return;}
+  if(q==="0")return;
+  try{const gl=document.createElement("canvas").getContext("webgl");
+    const d=gl&&gl.getExtension("WEBGL_debug_renderer_info");const r=d?String(gl.getParameter(d.UNMASKED_RENDERER_WEBGL)):"";
+    if(!gl||/swiftshader|llvmpipe|softpipe|software|basic render/i.test(r))on();
+    const lx=gl&&gl.getExtension("WEBGL_lose_context");if(lx)lx.loseContext();}catch(e){}
+  if(lite)return;
+  let n=0,slow=0,last=0;
+  const f=t=>{if(document.visibilityState!=="visible"){last=0;setTimeout(()=>requestAnimationFrame(f),500);return;}
+    if(last){n++;if(t-last>34)slow++;}last=t;
+    if(n<90)requestAnimationFrame(f);else if(slow>n*.25)on();};
+  setTimeout(()=>requestAnimationFrame(f),700);
+})();
 
 /* başlık harfleri */
 let d=0;$$("#h1 .ln").forEach(ln=>{
@@ -675,7 +696,7 @@ function frame(){
   cx=lerp(cx,mx,.08);cy=lerp(cy,my,.08);
   const moving=Math.abs(mx-cx)>.4||Math.abs(my-cy)>.4;if(!moving){cx=mx;cy=my;}
   const mc=cx!==pCx||cy!==pCy,yc=y!==pY;
-  if(mc&&!document.body.classList.contains("ee-acik"))glow.style.transform=`translate3d(${cx-260}px,${cy-260}px,0)`;
+  if(mc&&!lite&&!document.body.classList.contains("ee-acik"))glow.style.transform=`translate3d(${cx-260}px,${cy-260}px,0)`;
   nav.classList.toggle("on",y>30);nav.classList.toggle("hide",y>lastY&&y>600);lastY=y;
   if(yc){
     prog.style.transform=`scaleX(${clamp(y/(sh-ih))})`;
@@ -683,7 +704,7 @@ function frame(){
     const mo=y*.6;m1.style.transform=`translateX(${-(mo%1600)}px)`;m2.style.transform=`translateX(${(mo%1600)-1600}px)`;
   }
   /* kahraman: fare + kaydırma derinliği */
-  if(y<ih*1.2&&(mc||yc)){
+  if(!lite&&y<ih*1.2&&(mc||yc)){
     const dx=(cx-iw/2),dy=(cy-ih/2);
     layers.forEach(l=>{const k=+l.dataset.d;l.style.transform=`translate3d(${-dx*k}px,${-dy*k+y*k*4}px,0)`;});
   }
