@@ -356,6 +356,38 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .final h2{font-size:clamp(40px,12vw,70px)}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.fact{opacity:1;transform:none}.hero h1 .ch,.hero p,.hero .cta{opacity:1;transform:none}}
+
+/* erken erişim penceresi */
+.ee{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:rgba(3,5,14,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .35s}
+.ee.on{opacity:1;pointer-events:auto}
+.ee-box{position:relative;width:min(460px,100%);max-height:calc(100dvh - 40px);overflow:auto;border-radius:28px;padding:34px 30px 28px;background:linear-gradient(165deg,#111a45,#080d26 70%);border:1px solid #26326a;box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.04) inset;transform:translateY(24px) scale(.96);transition:transform .45s cubic-bezier(.2,.9,.2,1)}
+.ee.on .ee-box{transform:none}
+.ee-box::before{content:"";position:absolute;inset:-1px;border-radius:28px;padding:1px;background:linear-gradient(135deg,rgba(47,107,255,.7),transparent 40%,transparent 60%,rgba(255,42,61,.7));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.ee-x{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#0c1333;color:var(--soft);font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.ee-x:hover{color:#fff;border-color:#3a4890}
+.ee-tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.18em;color:#ff8a95;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,42,61,.45);background:rgba(255,42,61,.1)}
+.ee-tag i{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red);animation:eep 1.6s infinite}
+@keyframes eep{50%{opacity:.3}}
+.ee-date{position:relative;font:900 clamp(78px,22vw,104px)/1 var(--disp);letter-spacing:-.06em;margin:18px 0 6px;color:#f4f5ff;text-shadow:3px 3px 0 #ff2a3d,6px 6px 0 #c23a9e,9px 9px 0 #8b4cf6,12px 12px 0 #5a5cff,15px 15px 0 #2f6bff}
+.ee h3{font-size:22px;margin:18px 0 6px}
+.ee p.s{color:var(--mute);font-size:14px;margin-bottom:20px}
+.ee label.f{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--soft);margin:0 0 6px}
+.ee input[type=text],.ee input[type=email],.ee input[type=tel]{width:100%;height:50px;border-radius:14px;border:1px solid var(--line);background:#070c24;color:var(--ink);font:500 16px var(--body);padding:0 16px;margin-bottom:14px;outline:none;transition:border-color .2s,box-shadow .2s}
+.ee input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,107,255,.25)}
+.ee input.bad{border-color:var(--red)}
+.ee .ok-row{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--mute);margin:4px 0 18px;line-height:1.45;cursor:pointer}
+.ee .ok-row input{margin-top:2px;width:18px;height:18px;accent-color:var(--blue);flex:none}
+.ee .ok-row a{color:var(--soft);text-decoration:underline}
+.ee button.go{width:100%;height:54px;border:0;border-radius:999px;cursor:pointer;font:700 16px var(--body);color:#fff;background:linear-gradient(90deg,#2f6bff,#ff2a3d);box-shadow:0 14px 40px -10px rgba(255,42,61,.6);transition:transform .15s,opacity .2s}
+.ee button.go:active{transform:scale(.98)}
+.ee button.go[disabled]{opacity:.6;cursor:wait}
+.ee .msg{min-height:20px;font-size:13px;margin-top:12px;text-align:center;color:#ff8a95}
+.ee .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.ee .done{display:none;text-align:center;padding:10px 0 6px}
+.ee.sent form,.ee.sent .ee-head{display:none}
+.ee.sent .done{display:block}
+.ee .done .tick{width:72px;height:72px;margin:6px auto 18px;border-radius:50%;display:grid;place-items:center;background:rgba(61,220,151,.14);border:1px solid rgba(61,220,151,.5);color:var(--ok);font-size:34px}
+@media (max-width:480px){.ee-box{padding:28px 20px 22px}}
 </style>
 </head>
 <body>
@@ -508,7 +540,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="rays"></div>
   <div style="position:relative">
     <h2 id="fin"><span class="split" data-t="İlk iki saniye">İlk iki saniye</span><br>senin.</h2>
-    <p>Kanca şu an kapalı denemede. Mac için ilk sürüm hazırlanıyor.</p>
+    <p>Kanca 28 Aralık'ta erken erişime açılıyor. Listeye yazılan ilk girer.</p>
     <a class="btn main mag" href="#" style="font-size:16px;padding:17px 30px">Erken erişime yazıl</a>
   </div>
 </div></section>
@@ -670,6 +702,73 @@ function frame(){
   requestAnimationFrame(frame);
 }
 if(!reduce)requestAnimationFrame(frame);else{$$(".rv,.fact").forEach(e=>e.classList.add("in"));}
+</script>
+
+<!-- ERKEN ERİŞİM -->
+<div class="ee" id="ee" role="dialog" aria-modal="true" aria-labelledby="ee-t" aria-hidden="true">
+ <div class="ee-box">
+  <button class="ee-x" type="button" aria-label="Kapat" data-ee-close>×</button>
+  <div class="ee-head">
+   <span class="ee-tag"><i></i>ERKEN ERİŞİM</span>
+   <div class="ee-date" aria-label="28 Aralık">28.12</div>
+   <h3 id="ee-t">Kapılar 28 Aralık'ta açılıyor.</h3>
+   <p class="s">Listeye yazıl, ilk açılan kapıdan sen gir.</p>
+  </div>
+  <form id="ee-f" novalidate>
+   <label class="f" for="ee-ad">Ad Soyad</label>
+   <input type="text" id="ee-ad" name="ad_soyad" autocomplete="name" required maxlength="80">
+   <label class="f" for="ee-mail">E-posta</label>
+   <input type="email" id="ee-mail" name="eposta" autocomplete="email" inputmode="email" required maxlength="120">
+   <label class="f" for="ee-tel">Telefon</label>
+   <input type="tel" id="ee-tel" name="telefon" autocomplete="tel" inputmode="tel" placeholder="05xx xxx xx xx" required maxlength="20">
+   <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <label class="ok-row"><input type="checkbox" id="ee-ok" required><span>Bilgilerimin erken erişim duyurusu için kullanılmasını kabul ediyorum. <a href="gizlilik.html#erken-erisim" target="_blank">Gizlilik</a></span></label>
+   <button class="go" type="submit">Listeye yazıl</button>
+   <div class="msg" id="ee-msg" role="status"></div>
+  </form>
+  <div class="done">
+   <div class="tick">✓</div>
+   <h3>Listedesin.</h3>
+   <p class="s" style="margin-bottom:0">28 Aralık'ta kapı açılınca ilk sana yazacağız.</p>
+  </div>
+ </div>
+</div>
+<script>
+(()=>{
+ const FORM_TO="maalpaydinn@gmail.com"; // formsubmit.co adresi
+ const ee=document.getElementById("ee"),f=document.getElementById("ee-f"),msg=document.getElementById("ee-msg"),btn=f.querySelector("button.go");
+ let last=null;
+ const open=()=>{last=document.activeElement;ee.classList.add("on");ee.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";setTimeout(()=>{if(!ee.classList.contains("sent"))document.getElementById("ee-ad").focus({preventScroll:true})},350)};
+ const close=()=>{ee.classList.remove("on");ee.setAttribute("aria-hidden","true");document.body.style.overflow="";try{localStorage.setItem("kanca_ee_goruldu","1")}catch(e){};if(last&&last.focus)last.focus({preventScroll:true})};
+ window.kancaErisim=open;
+ document.querySelectorAll('a[href="#erisim"],.final a.btn').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();open()}));
+ ee.addEventListener("click",e=>{if(e.target===ee||e.target.closest("[data-ee-close]"))close()});
+ addEventListener("keydown",e=>{if(e.key==="Escape"&&ee.classList.contains("on"))close()});
+ let seen=false;try{seen=localStorage.getItem("kanca_ee_goruldu")==="1"||localStorage.getItem("kanca_ee_kayit")==="1"}catch(e){}
+ if(!seen)setTimeout(open,1400);
+ const telOk=v=>{const d=v.replace(/\D/g,"");return d.length>=10&&d.length<=13};
+ f.addEventListener("submit",async e=>{
+  e.preventDefault();msg.textContent="";
+  const ad=f.ad_soyad,em=f.eposta,tel=f.telefon,ok=document.getElementById("ee-ok");
+  [ad,em,tel].forEach(i=>i.classList.remove("bad"));
+  let err="";
+  if(ad.value.trim().split(/\s+/).length<2){ad.classList.add("bad");err="Adını ve soyadını yaz."}
+  else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim())){em.classList.add("bad");err="E-posta adresini kontrol et."}
+  else if(!telOk(tel.value)){tel.classList.add("bad");err="Telefon numarasını kontrol et."}
+  else if(!ok.checked){err="Devam etmek için onay kutusunu işaretle."}
+  if(err){msg.textContent=err;return}
+  if(f._honey.value){ee.classList.add("sent");return}
+  btn.disabled=true;btn.textContent="Gönderiliyor…";
+  try{
+   const r=await fetch("https://formsubmit.co/ajax/"+FORM_TO,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
+    body:JSON.stringify({"Ad Soyad":ad.value.trim(),"E-posta":em.value.trim(),"Telefon":tel.value.trim(),"Tarih":new Date().toLocaleString("tr-TR"),
+     _subject:"Kanca erken erişim: "+ad.value.trim(),_replyto:em.value.trim(),_template:"table",_captcha:"false"})});
+   const j=await r.json().catch(()=>({}));
+   if(!r.ok||String(j.success)==="false")throw new Error(j.message||"hata");
+   ee.classList.add("sent");try{localStorage.setItem("kanca_ee_kayit","1")}catch(e){}
+  }catch(x){msg.textContent="Gönderilemedi, birazdan tekrar dene.";btn.disabled=false;btn.textContent="Listeye yazıl"}
+ });
+})();
 </script>
 </body>
 </html>
