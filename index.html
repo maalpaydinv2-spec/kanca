@@ -758,15 +758,15 @@ if(!reduce)requestAnimationFrame(frame);else{$$(".rv,.fact").forEach(e=>e.classL
   else if(!ok.checked){err="Devam etmek için onay kutusunu işaretle."}
   if(err){msg.textContent=err;return}
   if(f._honey.value){ee.classList.add("sent");return}
-  btn.disabled=true;btn.textContent="Gönderiliyor…";
+  btn.disabled=true;btn.textContent="Gönderiliyor…";const slow=setTimeout(()=>{msg.style.color="var(--mute)";msg.textContent="Bağlantı yavaş, birkaç saniye daha sürebilir."},5000);
   try{
    const r=await fetch("https://formsubmit.co/ajax/"+FORM_TO,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
     body:JSON.stringify({"Ad Soyad":ad.value.trim(),"E-posta":em.value.trim(),"Telefon":tel.value.trim(),"Tarih":new Date().toLocaleString("tr-TR"),
      _subject:"Kanca erken erişim: "+ad.value.trim(),_replyto:em.value.trim(),_template:"table",_captcha:"false"})});
    const j=await r.json().catch(()=>({}));
-   if(!r.ok||String(j.success)==="false")throw new Error(j.message||"hata");
+   clearTimeout(slow);msg.style.color="";msg.textContent="";if(!r.ok||String(j.success)==="false")throw new Error(j.message||"hata");
    ee.classList.add("sent");try{localStorage.setItem("kanca_ee_kayit","1")}catch(e){}
-  }catch(x){msg.textContent="Gönderilemedi, birazdan tekrar dene.";btn.disabled=false;btn.textContent="Listeye yazıl"}
+  }catch(x){clearTimeout(slow);msg.style.color="";msg.textContent="Gönderilemedi, birazdan tekrar dene.";btn.disabled=false;btn.textContent="Listeye yazıl"}
  });
 })();
 </script>
